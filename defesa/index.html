@@ -360,7 +360,9 @@ const CONFIG = {
 };
 if (!CONFIG.depoimentosPrevia) document.querySelectorAll(".depo.previa").forEach(e => e.remove());
 if (!document.querySelector("#depoimentos .depo")) { const d = document.getElementById("depoimentos"); if (d) d.remove(); }
-document.querySelectorAll(".dataFim").forEach(e => e.textContent = CONFIG.fimPromo);
+const _previa = new URLSearchParams(location.search).get("previa") === "1";
+const _hoje = new Date().toLocaleDateString("pt-BR", {day: "2-digit", month: "2-digit", year: "numeric"});
+document.querySelectorAll(".dataFim").forEach(e => e.textContent = _previa ? _hoje : CONFIG.fimPromo);
 document.querySelectorAll("[data-checkout]").forEach(a => {
   const url = CONFIG.checkout[a.dataset.checkout];
   a.href = url + (url.includes("?") ? location.search.replace("?", "&") : location.search);
