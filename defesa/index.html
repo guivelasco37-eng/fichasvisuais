@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de Defesa Pessoal Feminina</title>
+<meta name="description" content="150 fichas ilustradas de defesa pessoal para mulheres: o que fazer em cada situação, sem depender de força.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noite:#17122b; --noite2:#221a3d; --coral:#ff4f5e; --coral2:#e63a4a; --verde:#1fae6b; --verde2:#16935a;
+  --creme:#fbf7f2; --texto:#1f1b2e; --suave:#615b73; --linha:#e9e3da; --ouro:#ffc94d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--texto);background:var(--creme);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.btn,.preco{font-family:Archivo,Inter,sans-serif}
+.col{max-width:620px;margin:0 auto;padding:0 16px}
+section{padding:52px 0}
+h2{font-size:clamp(25px,6.2vw,33px);line-height:1.12;font-weight:900;text-align:center;letter-spacing:-.01em}
+h2 em{font-style:normal;color:var(--coral)}
+.sub{color:var(--suave);text-align:center;margin:10px auto 0;max-width:520px}
+.ph{border:2px dashed #b9aecb;background:repeating-linear-gradient(45deg,#f3eef9,#f3eef9 12px,#ece5f5 12px,#ece5f5 24px);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;color:#6c6380;font:600 12.5px/1.4 Inter;padding:12px}
+.ph.dark{background:repeating-linear-gradient(45deg,#2a2148,#2a2148 12px,#2f2550 12px,#2f2550 24px);border-color:#5b4d85;color:#b8acd8}
+
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;font-size:19px;color:#fff;background:var(--verde);padding:19px 18px;border-radius:14px;box-shadow:0 6px 0 var(--verde2),0 14px 28px rgba(31,174,107,.28);text-transform:uppercase;letter-spacing:.01em}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--verde2)}
+.btn.pulse{animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.btn.sec{background:#fff;color:var(--texto);border:2px solid var(--texto);box-shadow:none;font-size:17px}
+.trust{display:grid;gap:4px;justify-items:center;margin-top:14px;font-size:14px;color:var(--suave);font-weight:600}
+.hero .trust{color:#d6d0e6}
+
+/* topo */
+.faixa{position:sticky;top:0;z-index:50;background:var(--coral);color:#fff;text-align:center;font:800 14px/1.3 Archivo;padding:10px 16px;box-shadow:0 2px 10px rgba(23,18,43,.18)}
+html{scroll-padding-top:52px}
+.hero{background:var(--noite);color:#fff;padding:34px 0 40px;text-align:center}
+.hero h1{font-size:clamp(32px,8.6vw,48px);line-height:1.02;font-weight:900;letter-spacing:-.015em}
+.hero h1 span{display:block;color:var(--coral)}
+.hero .lead{font:800 19px/1.3 Archivo;color:var(--ouro);margin:14px auto 0;max-width:500px}
+.hero p.sub2{color:#d6d0e6;font-size:16px;max-width:500px;margin:10px auto 0}
+.heroimg{display:block;width:100%;height:auto;border-radius:16px;margin:22px 0}
+
+/* benefícios */
+.bens{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.bem{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px 12px;text-align:center}
+.bem i{font-style:normal;font-size:28px;display:block}
+.bem b{display:block;font:800 14.5px/1.3 Archivo;margin-top:6px}
+
+/* carrosséis */
+.scroller{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:20px;padding:4px 4px 14px;align-items:flex-start}
+.depo{margin:0;background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(23,18,43,.12);overflow:hidden;position:relative;border:1px solid var(--linha)}
+.depo-top{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#075e54;color:#fff;font:700 12.5px Inter}
+.depo-top .wa{color:#25d366;font-size:10px}
+.depo img{display:block;width:100%;height:auto;background:#efeae2}
+.scroller > *{flex:0 0 74%;scroll-snap-align:center}
+.scroller .ph{aspect-ratio:3/4}
+.arraste{text-align:center;font-size:13px;color:var(--suave);margin-top:6px}
+
+/* o que vai aprender */
+.carr{position:relative;margin-top:22px}
+.itens{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 4px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.itens::-webkit-scrollbar{display:none}
+.itens .item{flex:0 0 82%;scroll-snap-align:center}
+.carr-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.carr-nav button{width:40px;height:40px;border-radius:50%;border:0;background:var(--noite);color:#fff;font:800 18px/1 Inter;cursor:pointer;box-shadow:0 4px 12px rgba(23,18,43,.2)}
+.carr-nav button:disabled{opacity:.3;cursor:default}
+.carr-cont{font:800 14px Archivo;color:var(--noite);min-width:64px;text-align:center}
+.item{background:#fff;border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.item img,.item .ph{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top;border-radius:0;border:0}
+.itens .item img{aspect-ratio:3/4;object-fit:cover}
+.itens .item{border-radius:10px;box-shadow:0 4px 14px rgba(23,18,43,.08)}
+.item .ph{border-bottom:2px dashed #b9aecb}
+.item div.t{padding:10px 10px 12px}
+.item h3{font-size:14px;line-height:1.2;font-weight:900;text-transform:uppercase}
+.item p{font-size:12.5px;color:var(--suave);margin-top:4px;line-height:1.35}
+.mais{margin-top:22px;text-align:center;font:900 20px/1.2 Archivo;color:var(--coral)}
+.cats{list-style:none;margin-top:14px;display:grid;gap:8px}
+.cats li{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:12px 14px;font-weight:600;font-size:15px}
+.cats li span{color:var(--coral2);font-weight:800;white-space:nowrap}
+
+/* para quem */
+.lista{list-style:none;margin-top:20px;display:grid;gap:10px}
+.lista li{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:13px 14px 13px 44px;position:relative;font-size:15.5px}
+.lista li:before{content:"✔";position:absolute;left:15px;top:12px;color:var(--verde);font-weight:900}
+
+/* bônus */
+.bonus{background:var(--noite);color:#fff}
+.bonus .pres{display:block;text-align:center;font:900 14px Archivo;letter-spacing:.08em;color:var(--ouro);margin-bottom:8px}
+.bon{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--noite2);border:1px solid #3a2f60;border-radius:16px;padding:14px;margin-top:14px}
+.bon img{width:96px;height:auto;display:block}
+.bon .ph{height:130px;padding:6px;font-size:11px}
+.bon small{font:800 11px Archivo;letter-spacing:.1em;color:var(--ouro);text-transform:uppercase}
+.bon h3{font-size:17px;font-weight:800;line-height:1.2;margin:3px 0 4px}
+.bon p{font-size:13.5px;color:#cfc8e2;line-height:1.45}
+.bon .val{margin-top:6px;font-size:13.5px}.bon .val s{color:#9c93b8}.bon .val b{color:var(--verde);margin-left:6px}
+.totb{text-align:center;margin-top:22px;font:800 17px Archivo;color:#fff}
+
+/* planos */
+.planos{display:grid;gap:22px;margin-top:24px}
+.plano{background:#fff;border:2px solid var(--linha);border-radius:18px;padding:24px 20px;position:relative}
+.plano.top{border:3px solid var(--coral);box-shadow:0 18px 40px rgba(255,79,94,.18)}
+.plano .flag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;font:900 12px Archivo;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:99px;white-space:nowrap}
+.plano .nome{display:block;text-align:center;font:900 14px Archivo;letter-spacing:.06em;color:var(--coral2);text-transform:uppercase}
+.plano h3{font-size:22px;font-weight:900;text-align:center;margin-top:4px;line-height:1.15}
+.plano .mock{display:block;width:100%;height:auto;margin:12px 0}
+.plano ul{list-style:none;display:grid;gap:7px;margin:14px 0 16px}
+.plano li{font-size:15px;padding-left:26px;position:relative}
+.plano li:before{content:"✔";position:absolute;left:2px;color:var(--verde);font-weight:900}
+.plano li.no{color:#a7a0b5;text-decoration:line-through}.plano li.no:before{content:"✕";color:#c9c2d6}
+.plano li.bn{font-weight:700}
+.plano .bxs{background:#fff4f5;border:1px dashed var(--coral);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.plano .bxs b{display:block;font:900 13px Archivo;letter-spacing:.06em;color:var(--coral2);margin-bottom:6px}
+.plano .bxs div{font-size:14.5px;margin-top:3px}
+.preco{text-align:center;margin-bottom:14px}
+.preco .de{display:block;color:var(--suave);font-size:15px;font-family:Inter}
+.preco b{font-size:52px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.fim{text-align:center;font-size:13.5px;color:var(--suave);margin-top:16px}
+
+/* garantia, aviso */
+.box{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:24px 20px;text-align:center}
+.box .ico{font-size:44px}
+.box h3{font-size:21px;font-weight:900;margin:6px 0 8px}
+.box p{color:var(--suave)}
+.aviso{background:#f1edf8;border:1px solid #dcd3ec;border-radius:14px;padding:16px 18px;font-size:14px;color:#4b445e;margin-top:14px}
+.aviso b{color:var(--texto)}
+
+details{background:#fff;border:1px solid var(--linha);border-radius:12px;margin-top:10px;padding:0 16px}
+summary{cursor:pointer;list-style:none;font-weight:700;padding:16px 26px 16px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:0;top:12px;font-size:22px;color:var(--coral)}
+details[open] summary:after{content:"–"}
+details p{color:var(--suave);padding-bottom:16px;font-size:15px}
+
+footer{background:var(--noite);color:#aaa2c2;text-align:center;padding:36px 0 110px;font-size:13px}
+footer .btn{margin-bottom:16px}
+@media(min-width:700px){.scroller > *{flex-basis:46%}.itens .item{flex-basis:44%}}
+</style>
+<script>
+  window.pixelId = "lt_px_982512c45d8b";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://lowtrack.com.br/pixel.js");
+  document.head.appendChild(a);
+</script>
+</head>
+<body>
+
+<div class="faixa">⏰ A promoção desta página acaba no dia <span class="dataFim">15/12/2026</span></div>
+
+<!-- 1. TOPO -->
+<header class="hero">
+  <div class="col">
+    <h1>Guia de Defesa Pessoal Feminina<span>150 fichas ilustradas</span></h1>
+    <p class="lead">para se defender sem depender de força</p>
+    <p class="sub2">Pulso, cabelo, abraço por trás, parede, chão e assédio: uma ficha para cada situação, com o passo a passo em fotos para treinar em casa.</p>
+    <img class="heroimg" src="img/hero.webp" width="900" height="601" alt="Fichas ilustradas de defesa pessoal feminina">
+    <a class="btn pulse" href="#planos">Quero as 150 fichas!</a>
+    <div class="trust"><span>📱 Acesso imediato no WhatsApp e no e-mail</span><span>🔒 Compra 100% segura</span><span>🛡️ 15 dias de garantia total</span></div>
+  </div>
+</header>
+
+<!-- 2. BENEFÍCIOS -->
+<section>
+  <div class="col">
+    <h2>Benefícios do <em>guia</em></h2>
+    <div class="bens">
+      <div class="bem"><i>🛡️</i><b>150 fichas de defesa pessoal</b></div>
+      <div class="bem"><i>💪</i><b>Não dependem de força</b></div>
+      <div class="bem"><i>📖</i><b>Passo a passo em 3 fotos</b></div>
+      <div class="bem"><i>🏠</i><b>Treino em casa, sem academia</b></div>
+      <div class="bem"><i>⏱️</i><b>Poucos minutos por dia</b></div>
+      <div class="bem"><i>🚶‍♀️</i><b>Mais confiança para andar na rua</b></div>
+      <div class="bem"><i>👩‍👧</i><b>Dá para treinar com a filha</b></div>
+      <div class="bem"><i>📱</i><b>No celular ou impresso</b></div>
+    </div>
+    <a class="btn" href="#planos" style="margin-top:24px">Sim, quero aprender a me defender</a>
+  </div>
+</section>
+
+<!-- 3. DEPOIMENTOS (só prints reais) -->
+<section id="depoimentos" style="background:#fff;padding-top:44px">
+  <div class="col">
+    <h2>Veja o que estão dizendo <em>do guia</em></h2>
+    <div class="scroller">
+      
+      
+      
+    </div>
+    <p class="arraste">👈 Arraste para ver mais depoimentos 👉</p>
+  </div>
+</section>
+
+<!-- 4. O QUE VAI APRENDER -->
+<section>
+  <div class="col">
+    <h2>Veja algumas das <em>fichas por dentro:</em></h2>
+    <div class="carr">
+    <div class="itens" id="fichas">
+      <div class="item"><img src="img/ficha1.webp" alt="Ficha 01: Se ele te agarrar pelo pulso" loading="lazy"></div>
+      <div class="item"><img src="img/ficha2.webp" alt="Ficha 02: Se ele puxar seu cabelo" loading="lazy"></div>
+      <div class="item"><img src="img/ficha3.webp" alt="Ficha 03: Se ele te abraçar por trás" loading="lazy"></div>
+      <div class="item"><img src="img/ficha4.webp" alt="Ficha 04: Se ele te prender na parede" loading="lazy"></div>
+      <div class="item"><img src="img/ficha5.webp" alt="Ficha 05: Se ele pegar no seu pescoço" loading="lazy"></div>
+      <div class="item"><img src="img/ficha6.webp" alt="Ficha 06: Se ele segurar seus dois pulsos" loading="lazy"></div>
+      <div class="item"><img src="img/ficha7.webp" alt="Ficha 07: Se ele te abraçar pela frente" loading="lazy"></div>
+      <div class="item"><img src="img/ficha8.webp" alt="Ficha 08: Se ele puxar sua bolsa" loading="lazy"></div>
+      <div class="item"><img src="img/ficha9.webp" alt="Ficha 09: Se ele te puxar pelo braço" loading="lazy"></div>
+      <div class="item"><img src="img/ficha10.webp" alt="Ficha 10: Se você cair no chão" loading="lazy"></div>
+      <div class="item"><img src="img/ficha11.webp" alt="Ficha 11: Se ele segurar sua roupa" loading="lazy"></div>
+      <div class="item"><img src="img/ficha12.webp" alt="Ficha 12: Se ele puxar seu cabelo por trás" loading="lazy"></div>
+      <div class="item"><img src="img/ficha13.webp" alt="Ficha 13: Se ele te encurralar num canto" loading="lazy"></div>
+      <div class="item"><img src="img/ficha14.webp" alt="Ficha 14: Se ele te assediar no ônibus" loading="lazy"></div>
+      <div class="item"><img src="img/ficha15.webp" alt="Ficha 15: Golpe de palma para abrir espaço" loading="lazy"></div>
+    </div>
+    <div class="carr-nav"><button type="button" id="fPrev" aria-label="Ficha anterior">‹</button><span class="carr-cont" id="fCont">1 / 15</span><button type="button" id="fNext" aria-label="Próxima ficha">›</button></div>
+    </div>
+    <p class="mais">+ 135 outras fichas!</p>
+    <p class="sub">Divididas em categorias:</p>
+    <ul class="cats">
+      <li>Agarrões pelo pulso e pelo braço <span>25 fichas</span></li>
+      <li>Abraços e agarrões por trás <span>25 fichas</span></li>
+      <li>Cabelo e roupa <span>20 fichas</span></li>
+      <li>Pescoço, parede e cantos <span>20 fichas</span></li>
+      <li>No chão <span>20 fichas</span></li>
+      <li>Assédio no ônibus, no Uber, na rua e no trabalho <span>20 fichas</span></li>
+      <li>Golpes para abrir espaço e fugir <span>20 fichas</span></li>
+    </ul>
+    <a class="btn" href="#planos" style="margin-top:24px">Quero todas as 150 fichas</a>
+  </div>
+</section>
+
+<!-- 5. PARA QUEM -->
+<section style="background:#fff">
+  <div class="col">
+    <h2>Este guia é perfeito para <em>você que:</em></h2>
+    <ul class="lista">
+      <li>Volta sozinha à noite, de ônibus, metrô, Uber ou a pé</li>
+      <li>É menor e mais leve e acha que “não teria chance”</li>
+      <li>Já passou por um susto e não quer mais ficar sem reação</li>
+      <li>Nunca treinou luta e não quer ir para uma academia</li>
+      <li>Quer andar com mais confiança, do jeito que quiser</li>
+      <li>Quer ensinar a filha que está começando a sair sozinha</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. BÔNUS -->
+<section class="bonus">
+  <div class="col">
+    <span class="pres">🎁 PRESENTE ESPECIAL</span>
+    <h2 style="color:#fff">Compre agora e receba <em>+3 bônus exclusivos:</em></h2>
+    <div class="bon">
+      <img src="img/b1.webp" width="400" height="600" alt="Bônus 1: 25 Situações de Risco" loading="lazy">
+      <div><small>Bônus 1</small><h3>25 Situações de Risco e o Que Fazer em Cada Uma</h3><p>Sendo seguida, ônibus, Uber, estacionamento, elevador, primeiro encontro e sozinha em casa.</p><div class="val"><s>R$ 27,90</s><b>✓ GRÁTIS HOJE</b></div></div>
+    </div>
+    <div class="bon">
+      <img src="img/b2.webp" alt="Bônus 2: Muay Thai em Casa" loading="lazy">
+      <div><small>Bônus 2</small><h3>Treino de Muay Thai em Casa</h3><p>30 dias de 15 minutos, sem equipamento, para ganhar força, fôlego e confiança no corpo.</p><div class="val"><s>R$ 29,90</s><b>✓ GRÁTIS HOJE</b></div></div>
+    </div>
+    <div class="bon">
+      <img src="img/b3.webp" alt="Bônus 3: Reagir ou Não Reagir" loading="lazy">
+      <div><small>Bônus 3</small><h3>Reagir ou Não Reagir</h3><p>Quando entregar, quando correr, quando gritar e quando não gritar. Priorizando a sua vida.</p><div class="val"><s>R$ 19,90</s><b>✓ GRÁTIS HOJE</b></div></div>
+    </div>
+    <p class="totb">💚 Valor total dos bônus → tudo grátis hoje!</p>
+  </div>
+</section>
+
+<!-- 7. PLANOS -->
+<section id="planos">
+  <div class="col">
+    <h2>Escolha seu <em>plano</em></h2>
+    <p class="sub">Oferta especial por tempo limitado · Acesso imediato</p>
+    <div class="planos">
+      <div class="plano">
+        <span class="nome">⚡ Oferta básica</span>
+        <h3>50 Fichas Essenciais de Defesa Pessoal</h3>
+        <ul>
+          <li>50 fichas das situações mais comuns</li>
+          <li>Passo a passo em fotos</li>
+          <li>Acesso vitalício</li>
+          <li>Entrega imediata no WhatsApp e no e-mail</li>
+          <li class="no">As 150 fichas completas</li>
+          <li class="no">3 bônus exclusivos</li>
+        </ul>
+        <div class="preco"><span class="de">De <s>R$ 47,00</s> por apenas</span><b>R$ 10</b></div>
+        <a class="btn sec" data-checkout="basico" href="https://pay.wiapy.com/oa3oBS_bK8Q">Comprar agora</a>
+      </div>
+      <div class="plano top">
+        <span class="flag">Mais vendida</span>
+        <span class="nome">🔥 Super oferta</span>
+        <h3>Guia Completo: 150 Fichas de Defesa Pessoal</h3>
+        <img class="mock" src="img/completo.webp" width="900" height="655" alt="Guia de Defesa Pessoal Feminina completo com os 3 bônus" loading="lazy">
+        <ul>
+          <li class="bn">Todas as 150 fichas, uma para cada situação</li>
+          <li>Passo a passo em fotos</li>
+          <li>Pronto para ver no celular ou imprimir</li>
+          <li>Acesso vitalício</li>
+          <li>Entrega imediata no WhatsApp e no e-mail</li>
+        </ul>
+        <div class="bxs">
+          <b>BÔNUS EXCLUSIVOS!</b>
+          <div>🎁 25 Situações de Risco e o Que Fazer</div>
+          <div>🎁 Treino de Muay Thai em Casa</div>
+          <div>🎁 Reagir ou Não Reagir</div>
+        </div>
+        <div class="preco"><span class="de">De <s>R$ 127,00</s> por apenas</span><b>R$ 19,90</b></div>
+        <a class="btn pulse" data-checkout="completo" href="https://pay.wiapy.com/dj_CgRP_u_">Comprar agora</a>
+      </div>
+    </div>
+    <p class="fim">📲 Acesso imediato após a compra · Oferta válida até <span class="dataFim">15/12/2026</span></p>
+  </div>
+</section>
+
+<!-- 8. GARANTIA + AVISO -->
+<section style="background:#fff">
+  <div class="col">
+    <div class="box">
+      <div class="ico">🛡️</div>
+      <h3>Garantia de 15 dias</h3>
+      <p>Treine, veja se é para você e, se não gostar, peça o reembolso em até 15 dias. Devolvemos 100% do valor, sem perguntas.</p>
+    </div>
+    <div class="aviso">
+      <b>Importante:</b> nenhum material garante que nada vai acontecer, e o mais importante é sempre preservar a sua vida. Em perigo, ligue <b>190</b>. Para orientação e denúncia de violência contra a mulher, ligue <b>180</b> (gratuito, 24h).
+    </div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section>
+  <div class="col">
+    <h2>Dúvidas <em>frequentes</em></h2>
+    <details><summary>Qual a diferença entre os planos?</summary><p>O básico traz 50 fichas com as situações mais comuns. O completo traz todas as 150 fichas, uma para cada situação, mais os 3 bônus.</p></details>
+    <details><summary>Funciona mesmo se eu for pequena e sem força?</summary><p>As técnicas foram escolhidas justamente por não dependerem de força: usam alavanca, ângulo e o fator surpresa para abrir espaço e fugir.</p></details>
+    <details><summary>Nunca treinei nada. Serve para mim?</summary><p>Sim. Tudo começa do zero e não exige condicionamento. Treine devagar, se puder com alguém de confiança.</p></details>
+    <details><summary>Como recebo?</summary><p>Logo após a compra, você recebe o acesso no WhatsApp e no e-mail. Dá para ver no celular ou imprimir as fichas.</p></details>
+    <details><summary>Posso usar com minha filha?</summary><p>Sim. As técnicas servem para adolescentes, e treinar junto é uma ótima forma de conversar sobre segurança.</p></details>
+    <details><summary>É pagamento único?</summary><p>Sim. Sem mensalidade e com acesso vitalício.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 15 dias de garantia. É só pedir o reembolso.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <a class="btn" href="#planos">Ver oferta</a>
+    <p>🔒 Compra segura · 📱 Acesso imediato · 🛡️ 15 dias de garantia</p>
+    <p style="margin-top:14px">Material educativo. Não substitui o treino presencial com um instrutor qualificado.</p>
+    <p style="margin-top:10px">© 2026 · Todos os direitos reservados</p>
+  </div>
+</footer>
+
+<script>
+const CONFIG = {
+  depoimentosPrevia: false, // false = esconde os prints de prévia (NÃO rodar com true)
+  fimPromo: "15/12/2026",
+  checkout: { basico: "https://pay.wiapy.com/oa3oBS_bK8Q", completo: "https://pay.wiapy.com/dj_CgRP_u_" }
+};
+if (!CONFIG.depoimentosPrevia) document.querySelectorAll(".depo.previa").forEach(e => e.remove());
+if (!document.querySelector("#depoimentos .depo")) { const d = document.getElementById("depoimentos"); if (d) d.remove(); }
+document.querySelectorAll(".dataFim").forEach(e => e.textContent = CONFIG.fimPromo);
+document.querySelectorAll("[data-checkout]").forEach(a => {
+  const url = CONFIG.checkout[a.dataset.checkout];
+  a.href = url + (url.includes("?") ? location.search.replace("?", "&") : location.search);
+});
+
+const car = document.getElementById("fichas"), cont = document.getElementById("fCont"), bp = document.getElementById("fPrev"), bn = document.getElementById("fNext");
+if (car) {
+  const itens = [...car.children];
+  const atual = () => { const c = car.scrollLeft + car.clientWidth / 2; let m = 0, d = 1e9; itens.forEach((el, i) => { const x = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c); if (x < d) { d = x; m = i; } }); return m; };
+  const upd = () => { const i = atual(); cont.textContent = (i + 1) + " / " + itens.length; bp.disabled = i === 0; bn.disabled = i === itens.length - 1; };
+  const ir = d => { const i = Math.max(0, Math.min(itens.length - 1, atual() + d)); car.scrollTo({ left: itens[i].offsetLeft - (car.clientWidth - itens[i].offsetWidth) / 2, behavior: "smooth" }); };
+  bp.onclick = () => ir(-1); bn.onclick = () => ir(1);
+  car.addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true }); upd();
+}
+</script>
+</body>
+</html>
