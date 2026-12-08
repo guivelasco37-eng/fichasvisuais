@@ -167,13 +167,15 @@ h3{font-size:24px}
 .final h2{color:#fff}
 .final .lead{color:#D7E6DC}
 .final .mk{color:var(--navy)}
-footer{background:#0F2A1D;color:#A9BFB2;font-size:13px;text-align:center;padding:26px 20px 90px}
+footer{background:#0F2A1D;color:#A9BFB2;font-size:13px;text-align:center;padding:26px 20px 26px}
 footer a{color:#A9BFB2}
 /* barra fixa mobile */
-.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,249,240,.96);backdrop-filter:blur(6px);border-top:1px solid #EADBC4;transform:translateY(110%);transition:transform .25s;z-index:20}
-.sticky.on{transform:none}
-.sticky a{margin:0 auto;font-size:19px;padding:14px}
-@media(min-width:880px){.sticky{display:none}footer{padding-bottom:26px}}
+/* ver molde ampliado */
+.car figure{cursor:zoom-in}
+.zm{position:fixed;inset:0;background:rgba(5,20,35,.92);display:none;align-items:center;justify-content:center;z-index:210;padding:12px}
+.zm.on{display:flex}
+.zm img{max-width:100%;max-height:calc(100dvh - 24px);width:auto;height:auto;border-radius:10px;background:#fff}
+.zm button{position:absolute;top:8px;right:12px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:30px;line-height:1;width:44px;height:44px;border-radius:50%;cursor:pointer}
 @media(max-width:520px){body{font-size:16px}section{padding:44px 0}.bn{grid-template-columns:96px 1fr;gap:12px}.bn h3{font-size:19px}.gar{grid-template-columns:1fr;text-align:center}.seal{margin:0 auto}}
 /* popup R$ 24,90 */
 .pp{position:fixed;inset:0;background:rgba(5,20,35,.82);display:none;align-items:center;justify-content:center;z-index:200;padding:10px}
@@ -292,7 +294,7 @@ src="https://www.facebook.com/tr?id=1136028312682759&ev=PageView&noscript=1"
       <figure><img src="img/a_arvore.webp" width="700" height="990" loading="lazy" alt="Molde 102, Pinheirinho: página de montagem com foto da peça pronta e passo a passo"><figcaption>Pinheirinho · Pág. 1: montagem</figcaption></figure>
       <figure><img src="img/m_arvore.webp" width="700" height="990" loading="lazy" alt="Molde 102, Pinheirinho: molde em tamanho real com peças numeradas"><figcaption>Pinheirinho · Pág. 2: molde real</figcaption></figure>
     </div>
-    <p class="hint">← arraste para ver mais →</p>
+    <p class="hint">← arraste para ver mais · toque para ampliar →</p>
     <h3 class="center" style="margin-top:34px;font-size:28px">Arraste e veja: do molde impresso à peça pronta</h3>
     <div class="ba" id="ba" style="aspect-ratio:700/990">
       <div class="after"><img src="img/noel_pronto.webp" width="700" height="938" alt="Papai Noel de feltro pronto"><span class="lab">Peça pronta</span></div>
@@ -493,7 +495,7 @@ src="https://www.facebook.com/tr?id=1136028312682759&ev=PageView&noscript=1"
   <p style="margin-top:8px">© 2026 · +200 Moldes de Feltro de Natal · Todos os direitos reservados (Lei nº 9.610/98) · <a href="#">Termos de uso</a> · <a href="#">Política de privacidade</a> · <a href="mailto:CONTATO_AQUI">Contato</a></p>
 </footer>
 
-<div class="sticky" id="sticky"><a class="cta" href="#planos">Quero meus moldes de Natal →</a></div>
+<div class="zm" id="zm" role="dialog" aria-label="Página ampliada"><button type="button" aria-label="Fechar">×</button><img alt=""></div>
 
 <!-- POPUP: abre ao clicar no Plano Básico -->
 <div class="pp" id="pp">
@@ -544,9 +546,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')pp.classList.remove(
 // arraste e veja
 (function(){const ba=document.getElementById('ba'),r=ba.querySelector('input'),b=ba.querySelector('.before'),h=document.getElementById('hd');
 const set=v=>{b.style.clipPath=`inset(0 ${100-v}% 0 0)`;h.style.left=v+'%'};r.addEventListener('input',e=>set(e.target.value));set(55);})();
-// barra fixa no celular
-(function(){const s=document.getElementById('sticky'),pl=document.getElementById('planos');
-addEventListener('scroll',()=>{const y=scrollY,p=pl.getBoundingClientRect();s.classList.toggle('on',y>700&&!(p.top<innerHeight&&p.bottom>0))},{passive:true});})();
+// tocar no molde abre ampliado
+(function(){const z=document.getElementById('zm'),zi=z.querySelector('img');
+document.querySelectorAll('.car figure img').forEach(i=>i.closest('figure').addEventListener('click',()=>{zi.src=i.currentSrc||i.src;zi.alt=i.alt;z.classList.add('on')}));
+z.addEventListener('click',()=>z.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')z.classList.remove('on')});})();
 </script>
 </body>
 </html>
