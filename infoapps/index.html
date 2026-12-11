@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infoapps Digital — Practical apps & digital tools that get things done</title>
+<meta name="description" content="Infoapps Digital builds interactive infoapps, SaaS tools and digital resources that deliver practical knowledge in a format people actually use.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14161A;
+  --ink-2:#2A2E35;
+  --muted:#5E636B;
+  --paper:#F6F1E8;
+  --paper-2:#EFE7DA;
+  --card:#FFFDF9;
+  --brand:#FF5B2E;
+  --brand-dark:#D9431A;
+  --mint:#1F9D7A;
+  --line:rgba(20,22,26,.12);
+  --radius:22px;
+  --shadow:0 1px 0 rgba(20,22,26,.06),0 18px 40px -24px rgba(20,22,26,.35);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --body:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:1.04;letter-spacing:-.025em;font-weight:800}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--brand)}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--brand);transform:rotate(45deg)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:999px;font-weight:700;font-size:.98rem;transition:transform .25s ease,background .25s ease,box-shadow .25s ease;border:2px solid transparent;cursor:pointer}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px -10px rgba(255,91,46,.7)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn svg{width:18px;height:18px;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+
+/* HEADER */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s,padding .3s;padding:1.1rem 0}
+header.scrolled{background:rgba(246,241,232,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:.7rem 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center;position:relative;overflow:hidden}
+.logo-mark::after{content:"";position:absolute;width:14px;height:14px;background:var(--brand);border-radius:4px;right:5px;bottom:5px}
+.logo-mark span{position:absolute;left:6px;top:6px;width:10px;height:10px;border:2.5px solid var(--paper);border-radius:3px}
+.logo b{color:var(--brand)}
+.nav-links{display:flex;gap:2rem;list-style:none;font-weight:600;font-size:.95rem}
+.nav-links a{position:relative;padding:.3rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--brand);transition:width .25s}
+.nav-links a:hover::after{width:100%}
+.nav .btn{padding:.7rem 1.2rem;font-size:.9rem}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.burger span,.burger span::before,.burger span::after{position:absolute;left:10px;width:24px;height:2.5px;background:var(--ink);border-radius:2px;transition:.3s;content:""}
+.burger span{top:21px}.burger span::before{top:-7px;left:0}.burger span::after{top:7px;left:0}
+.menu-open .burger span{background:transparent}
+.menu-open .burger span::before{top:0;transform:rotate(45deg)}
+.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
+
+/* HERO */
+.hero{padding:9.5rem 0 5rem;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center;position:relative}
+.hero h1{font-size:clamp(2.7rem,6.2vw,5.4rem);margin:1.3rem 0 1.5rem}
+.hero p.lead{font-size:clamp(1.05rem,1.4vw,1.22rem);color:var(--ink-2);max-width:34rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem}
+.hero-note{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.2rem;font-size:.9rem;font-weight:600;color:var(--muted)}
+.hero-note span{display:flex;align-items:center;gap:.45rem}
+.hero-note svg{width:18px;height:18px;color:var(--mint)}
+
+/* hero visual */
+.stage{position:relative;aspect-ratio:1/1.05;max-width:500px;margin-left:auto;width:100%}
+.blob{position:absolute;inset:8% 4% 4% 10%;background:var(--brand);border-radius:42% 58% 52% 48%/48% 42% 58% 52%;animation:morph 14s ease-in-out infinite}
+@keyframes morph{50%{border-radius:58% 42% 40% 60%/40% 60% 42% 58%}}
+.phone{position:absolute;left:22%;top:4%;width:52%;height:88%;background:var(--ink);border-radius:36px;padding:12px;box-shadow:0 30px 60px -20px rgba(20,22,26,.6);transform:rotate(-5deg)}
+.screen{background:var(--card);border-radius:26px;height:100%;padding:18px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.notch{width:38%;height:6px;border-radius:9px;background:var(--paper-2);margin:0 auto 6px}
+.s-title{height:12px;width:70%;background:var(--ink);border-radius:6px}
+.s-sub{height:8px;width:45%;background:var(--paper-2);border-radius:6px;margin-bottom:6px}
+.s-card{border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;background:var(--paper)}
+.s-card i{width:30px;height:30px;border-radius:9px;flex:none}
+.s-card div{flex:1;display:flex;flex-direction:column;gap:6px}
+.s-card div b{height:7px;border-radius:5px;background:var(--ink-2);width:80%}
+.s-card div s{height:6px;border-radius:5px;background:var(--paper-2);width:55%}
+.s-bar{margin-top:auto;height:38px;border-radius:12px;background:var(--brand)}
+.chip{position:absolute;background:var(--card);border-radius:16px;padding:.75rem 1rem;box-shadow:var(--shadow);font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:.6rem;animation:float 6s ease-in-out infinite}
+.chip small{display:block;font-weight:500;color:var(--muted);font-size:.74rem}
+.chip .dot{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.chip .dot svg{width:17px;height:17px}
+.chip.c1{left:0;top:20%}
+.chip.c2{right:-2%;top:46%;animation-delay:-2s}
+.chip.c3{left:6%;bottom:6%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* MARQUEE */
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;padding:1.15rem 0;transform:rotate(-1.2deg);margin:1rem -2vw 0;width:104vw}
+.track{display:flex;gap:3rem;width:max-content;animation:scroll 32s linear infinite;font-family:var(--display);font-weight:600;font-size:1.35rem;white-space:nowrap}
+.track span{display:flex;align-items:center;gap:3rem}
+.track span::after{content:"✦";color:var(--brand)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:6.5rem 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3.2rem;flex-wrap:wrap}
+.head h2{font-size:clamp(2.1rem,4.4vw,3.6rem);max-width:44rem;margin-top:1rem}
+.head p{max-width:27rem;color:var(--muted)}
+
+/* PRODUCTS */
+.products{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2rem}
+.prod{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2rem;position:relative;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease,border-color .35s}
+.prod:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+.prod.wide{grid-column:span 3}
+.prod .num{position:absolute;right:1.5rem;top:1.2rem;font-family:var(--display);font-weight:800;font-size:1rem;color:var(--muted);opacity:.55}
+.ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:1.5rem}
+.ico svg{width:28px;height:28px}
+.prod h3{font-size:1.45rem;margin-bottom:.7rem}
+.prod p{color:var(--muted);font-size:.97rem}
+.prod.dark{background:var(--ink);color:var(--paper)}
+.prod.dark p{color:#B9BCC2}
+.prod.dark .num{color:var(--paper)}
+.tag{display:inline-block;margin-top:1.2rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .75rem;border-radius:999px;background:var(--paper-2);color:var(--ink-2)}
+.prod.dark .tag{background:rgba(255,255,255,.1);color:var(--paper)}
+.i-orange{background:rgba(255,91,46,.12);color:var(--brand)}
+.i-mint{background:rgba(31,157,122,.13);color:var(--mint)}
+.i-ink{background:var(--ink);color:var(--paper)}
+.i-light{background:rgba(255,255,255,.1);color:var(--brand)}
+
+/* ABOUT */
+.about{background:var(--ink);color:var(--paper);border-radius:40px;margin-inline:2vw;position:relative;overflow:hidden}
+.about::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:80px solid rgba(255,91,46,.12);right:-180px;top:-200px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;position:relative;z-index:1}
+.about .eyebrow{color:#C9CCD1}
+.about h2{font-size:clamp(2.1rem,4.2vw,3.5rem);margin-top:1rem}
+.about p{color:#C9CCD1;font-size:1.06rem;margin-bottom:1.2rem}
+.about p strong{color:var(--paper)}
+.steps{margin-top:2.4rem;display:grid;gap:1rem}
+.step{display:flex;gap:1.1rem;align-items:flex-start;padding:1.2rem 1.3rem;border:1px solid rgba(255,255,255,.12);border-radius:18px;transition:background .3s}
+.step:hover{background:rgba(255,255,255,.04)}
+.step b{font-family:var(--display);font-size:1.6rem;color:var(--brand);line-height:1;min-width:2.2rem}
+.step h4{font-family:var(--display);font-size:1.12rem;margin-bottom:.2rem}
+.step p{margin:0;font-size:.94rem}
+
+/* DIFFERENTIALS */
+.diffs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.diff{padding:2.2rem;border-radius:var(--radius);border:1.5px solid var(--ink);background:var(--paper);position:relative;transition:transform .3s,box-shadow .3s}
+.diff:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
+.diff .big{font-family:var(--display);font-weight:800;font-size:3.4rem;line-height:1;color:var(--brand);margin-bottom:1rem}
+.diff h3{font-size:1.4rem;margin-bottom:.6rem}
+.diff p{color:var(--muted)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);margin-top:4.5rem}
+.stat{padding:2.2rem 1.4rem;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat strong{display:block;font-family:var(--display);font-size:clamp(2.2rem,4vw,3.2rem);line-height:1;letter-spacing:-.03em}
+.stat strong i{font-style:normal;color:var(--brand)}
+.stat span{display:block;margin-top:.6rem;color:var(--muted);font-weight:600;font-size:.93rem}
+
+/* VALUES */
+.values-wrap{background:var(--paper-2)}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.val{background:var(--card);border-radius:var(--radius);padding:2rem 1.6rem;border-top:5px solid var(--brand);box-shadow:var(--shadow);transition:transform .3s}
+.val:nth-child(2){border-top-color:var(--mint)}
+.val:nth-child(3){border-top-color:var(--ink)}
+.val:nth-child(4){border-top-color:#F2B134}
+.val:hover{transform:translateY(-5px)}
+.val h3{font-size:1.3rem;margin-bottom:.6rem}
+.val p{color:var(--muted);font-size:.95rem}
+.mission{margin-top:3rem;font-family:var(--display);font-size:clamp(1.5rem,3vw,2.3rem);font-weight:600;line-height:1.25;letter-spacing:-.02em;max-width:56rem}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem}
+.faq-grid h2{font-size:clamp(2.1rem,4.2vw,3.4rem);margin-top:1rem}
+.faq-grid > div > p{color:var(--muted);margin-top:1.2rem}
+details{border-bottom:1.5px solid var(--line);padding:1.4rem 0}
+details:first-child{border-top:1.5px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:var(--display);font-weight:600;font-size:1.2rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-size:1.3rem;transition:transform .3s,background .3s}
+details[open] summary::after{transform:rotate(45deg);background:var(--brand)}
+details p{color:var(--muted);padding-top:.9rem;max-width:42rem}
+
+/* CTA */
+.cta{background:var(--brand);color:#fff;border-radius:40px;padding:4.5rem clamp(1.5rem,5vw,4.5rem);position:relative;overflow:hidden;display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center}
+.cta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1.3px,transparent 1.3px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent 40%,#000);-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000)}
+.cta > *{position:relative}
+.cta h2{font-size:clamp(2.2rem,4.8vw,4rem)}
+.cta h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--ink)}
+.cta p{margin-top:1rem;font-size:1.1rem;opacity:.92;max-width:34rem}
+.cta-actions{display:flex;flex-direction:column;gap:.9rem;align-items:flex-start}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000;transform:translateY(-2px)}
+.btn-white{border-color:#fff;color:#fff}
+.btn-white:hover{background:#fff;color:var(--brand)}
+
+/* LEGAL */
+.legal{padding:4rem 0 2rem}
+.legal h2{font-size:1.8rem;margin-bottom:1.4rem}
+.legal details summary{font-size:1.05rem}
+.legal details summary::after{width:28px;height:28px;font-size:1.1rem}
+.legal details p{font-size:.93rem}
+
+/* FOOTER */
+footer{background:var(--ink);color:#B9BCC2;padding:5rem 0 2rem;margin-top:3rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:2.5rem}
+footer .logo{color:var(--paper);margin-bottom:1rem}
+footer .logo-mark{background:var(--paper)}
+footer .logo-mark span{border-color:var(--ink)}
+footer h4{color:var(--paper);font-family:var(--display);font-size:1rem;margin-bottom:1rem}
+footer ul{list-style:none;display:grid;gap:.6rem;font-size:.94rem}
+footer a:hover{color:var(--brand)}
+footer address{font-style:normal;font-size:.94rem;display:grid;gap:.6rem}
+.foot-bottom{margin-top:3.5rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.85rem}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* RESPONSIVE */
+@media (max-width:1000px){
+  .hero-grid,.about-grid,.faq-grid,.cta{grid-template-columns:1fr}
+  .stage{margin:1rem auto 0;max-width:420px}
+  .products{grid-template-columns:repeat(2,1fr)}
+  .prod,.prod.wide{grid-column:span 1}
+  .diffs{grid-template-columns:1fr}
+  .values{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .foot{grid-template-columns:1fr 1fr}
+  .faq-grid{gap:2rem}
+}
+@media (max-width:820px){
+  .nav-links,.nav > .btn{display:none}
+  .burger{display:block}
+  .menu-open .nav-links{display:flex;flex-direction:column;position:fixed;top:68px;left:4vw;right:4vw;background:var(--card);padding:1.6rem;border-radius:20px;box-shadow:var(--shadow);gap:1.1rem;font-size:1.1rem}
+  section{padding:4.5rem 0}
+  .about,.cta{border-radius:28px}
+}
+@media (max-width:560px){
+  .products,.values{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:1.6rem 1rem}
+  .foot{grid-template-columns:1fr}
+  .hero{padding-top:8rem}
+  .chip{font-size:.74rem;padding:.6rem .8rem}
+  .chip .dot{width:26px;height:26px}
+  .chip small{display:none}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Infoapps Digital home"><span class="logo-mark"><span></span></span>Infoapps<b>.</b>Digital</a>
+    <ul class="nav-links" id="menu">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#values">Values</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary">Talk to us
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="burger" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow reveal">Infoapps · SaaS · Digital tools</span>
+      <h1 class="reveal d1">Know-how you can <em class="s">open,</em> tap and use today.</h1>
+      <p class="lead reveal d2">We turn practical knowledge into apps and online tools that fit in your pocket. No endless videos, no thick manuals. Just clear answers when you need them, on any device.</p>
+      <div class="hero-ctas reveal d3">
+        <a href="#products" class="btn btn-primary">Explore our products
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact" class="btn btn-ghost">Get support</a>
+      </div>
+      <div class="hero-note reveal d4">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Instant access</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Works on any device</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>7-day guarantee</span>
+      </div>
+    </div>
+
+    <div class="stage reveal d2" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="s-title"></div>
+          <div class="s-sub"></div>
+          <div class="s-card"><i style="background:var(--brand)"></i><div><b></b><s></s></div></div>
+          <div class="s-card"><i style="background:var(--mint)"></i><div><b style="width:65%"></b><s></s></div></div>
+          <div class="s-card"><i style="background:var(--ink)"></i><div><b style="width:72%"></b><s style="width:40%"></s></div></div>
+          <div class="s-card"><i style="background:#F2B134"></i><div><b style="width:58%"></b><s></s></div></div>
+          <div class="s-bar"></div>
+        </div>
+      </div>
+      <div class="chip c1"><span class="dot" style="background:var(--mint)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Access unlocked<small>Delivered by email</small></span></div>
+      <div class="chip c2"><span class="dot" style="background:var(--brand)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><span>Ready in seconds<small>No install needed</small></span></div>
+      <div class="chip c3"><span class="dot" style="background:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></span><span>Mobile · Tablet · PC<small>One login, every screen</small></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Interactive infoapps</span><span>SaaS tools</span><span>Visual guides</span><span>Templates</span><span>Digital kits</span><span>Lifetime updates</span>
+    <span>Interactive infoapps</span><span>SaaS tools</span><span>Visual guides</span><span>Templates</span><span>Digital kits</span><span>Lifetime updates</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="eyebrow reveal">What we build</span>
+        <h2 class="reveal d1">Digital products made to be <em class="s">used,</em> not just read.</h2>
+      </div>
+      <p class="reveal d2">Every product starts with one question: what does the person need to do next? Then we build the shortest path to it.</p>
+    </div>
+
+    <div class="products">
+      <article class="prod wide dark reveal">
+        <span class="num">01</span>
+        <div class="ico i-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
+        <h3>Interactive Infoapps</h3>
+        <p>Practical knowledge packed into a web app: searchable content, step-by-step guides and quick-reference cards you open on your phone in the moment you need them.</p>
+        <span class="tag">Flagship</span>
+      </article>
+      <article class="prod wide reveal d1">
+        <span class="num">02</span>
+        <div class="ico i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></div>
+        <h3>SaaS Tools</h3>
+        <p>Simple online software that solves one job well: calculators, generators, planners and dashboards that save time on everyday tasks.</p>
+        <span class="tag">Subscription or lifetime</span>
+      </article>
+      <article class="prod reveal">
+        <span class="num">03</span>
+        <div class="ico i-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2"/><path d="M8 7h7M8 11h5"/></svg></div>
+        <h3>Visual Guides</h3>
+        <p>Illustrated sheets, visual maps and checklists that turn complex topics into something you understand at a glance.</p>
+      </article>
+      <article class="prod reveal d1">
+        <span class="num">04</span>
+        <div class="ico i-ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>Templates &amp; Kits</h3>
+        <p>Ready-to-use templates, editable files and toolkits so you start from 80% done instead of a blank page.</p>
+      </article>
+      <article class="prod reveal d2">
+        <span class="num">05</span>
+        <div class="ico i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+        <h3>Updates &amp; Support</h3>
+        <p>Products that keep improving after you buy, plus real human support by email and WhatsApp when you need a hand.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow reveal">Who we are</span>
+      <h2 class="reveal d1">A small studio obsessed with <em class="s">useful.</em></h2>
+    </div>
+    <div>
+      <p class="reveal d1"><strong>Infoapps Digital</strong> is a digital product studio based in São Paulo, Brazil, serving customers worldwide. We create infoapps, SaaS tools and digital resources that deliver practical knowledge in a format people actually use.</p>
+      <p class="reveal d2">Everything is 100% online: you buy, you receive instant access, and you use it on your phone, tablet or computer. Our goal is simple: help people learn faster and get real tasks done with less effort.</p>
+      <div class="steps">
+        <div class="step reveal d2"><b>01</b><div><h4>Choose your product</h4><p>Pick the app or tool that matches what you need to solve.</p></div></div>
+        <div class="step reveal d3"><b>02</b><div><h4>Get instant access</h4><p>Your login arrives by email right after the purchase is approved.</p></div></div>
+        <div class="step reveal d4"><b>03</b><div><h4>Use it anywhere</h4><p>Open it in the browser on any device. Nothing to install.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFERENTIALS -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="eyebrow reveal">Why choose us</span>
+        <h2 class="reveal d1">Simple promises we <em class="s">keep.</em></h2>
+      </div>
+    </div>
+    <div class="diffs">
+      <article class="diff reveal">
+        <div class="big">⚡</div>
+        <h3>Instant, hassle-free access</h3>
+        <p>No waiting, no shipping, no complicated setup. Access is delivered automatically after purchase and works straight from your browser.</p>
+      </article>
+      <article class="diff reveal d1">
+        <div class="big">◎</div>
+        <h3>Practical by design</h3>
+        <p>Short, clear and organized content built for consultation in real situations, not hours of theory you'll never revisit.</p>
+      </article>
+      <article class="diff reveal d2">
+        <div class="big">✓</div>
+        <h3>Risk-free purchase</h3>
+        <p>Every product comes with a 7-day guarantee and secure checkout. If it isn't right for you, ask for a refund within the period.</p>
+      </article>
+    </div>
+
+    <div class="stats">
+      <div class="stat reveal"><strong>24<i>/</i>7</strong><span>Access to your products</span></div>
+      <div class="stat reveal d1"><strong>7<i>-day</i></strong><span>Money-back guarantee</span></div>
+      <div class="stat reveal d2"><strong>100<i>%</i></strong><span>Online, nothing to install</span></div>
+      <div class="stat reveal d3"><strong><i>∞</i></strong><span>Devices: phone, tablet &amp; PC</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section id="values" class="values-wrap">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="eyebrow reveal">Our values</span>
+        <h2 class="reveal d1">What guides every product we ship.</h2>
+      </div>
+    </div>
+    <div class="values">
+      <article class="val reveal"><h3>Clarity</h3><p>If it needs a manual to be understood, it isn't finished yet. We write and design for fast understanding.</p></article>
+      <article class="val reveal d1"><h3>Usefulness</h3><p>Every screen, page and feature must help someone do something real. If it doesn't, it goes.</p></article>
+      <article class="val reveal d2"><h3>Transparency</h3><p>Clear prices, clear rules, clear refund policy. What you see on the page is what you get.</p></article>
+      <article class="val reveal d3"><h3>Respect</h3><p>For your time, your money and your data. Secure payments and no spam, ever.</p></article>
+    </div>
+    <p class="mission reveal">Our mission: make practical knowledge <em class="s">accessible,</em> affordable and ready to use, for anyone, anywhere.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow reveal">FAQ</span>
+      <h2 class="reveal d1">Questions, <em class="s">answered.</em></h2>
+      <p class="reveal d2">Didn't find what you were looking for? Our support team replies by email and WhatsApp.</p>
+    </div>
+    <div class="reveal d1">
+      <details>
+        <summary>How do I access my product after purchase?</summary>
+        <p>As soon as your payment is approved, you receive an email with your access link and login details. Just open it in any browser. If you can't find it, check your spam folder or contact our support.</p>
+      </details>
+      <details>
+        <summary>Do I need to install anything?</summary>
+        <p>No. Our infoapps and SaaS tools run directly in the browser on phones, tablets and computers. On mobile you can add a shortcut to your home screen for one-tap access.</p>
+      </details>
+      <details>
+        <summary>Is there a guarantee?</summary>
+        <p>Yes. All products include a 7-day guarantee. If you're not satisfied, request a refund within 7 days of purchase through our support channels and you'll receive your money back.</p>
+      </details>
+      <details>
+        <summary>Is my payment secure?</summary>
+        <p>Payments are processed by established payment platforms with encrypted checkout. We never see or store your card details.</p>
+      </details>
+      <details>
+        <summary>How do I get support?</summary>
+        <p>Send us an email at suportepelowhatsapp@outlook.com or a WhatsApp message. We usually reply within one business day.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" style="padding-top:2rem">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <h2>Stop searching. <em>Start doing.</em></h2>
+        <p>Have a question about a product, your access or a refund? Our team is one message away.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="https://wa.me/5544997457526" target="_blank" rel="noopener" class="btn btn-dark">Chat on WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="mailto:suportepelowhatsapp@outlook.com" class="btn btn-white">Send an email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGAL -->
+<section class="legal" id="legal">
+  <div class="wrap">
+    <h2 class="reveal">Policies</h2>
+    <div class="reveal d1">
+      <details id="terms">
+        <summary>Terms of Use</summary>
+        <p>By purchasing or using any Infoapps Digital product you agree to use it for personal or professional purposes only. Access is individual and non-transferable; sharing, reselling or redistributing content is not allowed. Content is provided for informational and educational purposes. We may update products to improve them at any time.</p>
+      </details>
+      <details id="privacy">
+        <summary>Privacy Policy</summary>
+        <p>We collect only the data needed to deliver your purchase and provide support (name, email and, when given, phone number). Payment data is handled exclusively by the payment processor. We do not sell or share your data with third parties for marketing. You can request access to or deletion of your data at any time through our support email. This site may use cookies and advertising pixels to measure campaign performance.</p>
+      </details>
+      <details id="refund">
+        <summary>Refund Policy</summary>
+        <p>You may request a full refund within 7 days of purchase, no questions asked, by contacting suportepelowhatsapp@outlook.com or our WhatsApp. Refunds are issued through the original payment method, following the payment processor's timelines.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="logo"><span class="logo-mark"><span></span></span>Infoapps<b>.</b>Digital</a>
+        <p style="font-size:.94rem;max-width:20rem">Interactive infoapps, SaaS tools and digital resources that make practical knowledge easy to use.</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#values">Values</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#terms">Terms of Use</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#refund">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <address>
+          <span><strong style="color:var(--paper)">Infoapps Digital</strong><br>Operated by Guilherme Digital</span>
+          <!-- TAX ID: quando tiver, descomente e preencha a linha abaixo (CPF mascarado ou CNPJ) -->
+          <!-- <span>Tax ID (CPF/CNPJ): 00.000.000/0001-00</span> -->
+          <span>Av. Paulista, 1636, Sala 1105<br>Bela Vista, São Paulo – SP, 01310-200<br>Brazil</span>
+          <a href="mailto:suportepelowhatsapp@outlook.com">suportepelowhatsapp@outlook.com</a>
+          <a href="https://wa.me/5544997457526" target="_blank" rel="noopener">+55 (44) 99745-7526</a>
+        </address>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> Infoapps Digital. All rights reserved.</span>
+      <span>Made in São Paulo · Serving customers worldwide</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header=document.querySelector('header');
+  var onScroll=function(){header.classList.toggle('scrolled',window.scrollY>20)};
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  var burger=document.querySelector('.burger');
+  burger.addEventListener('click',function(){
+    var open=document.body.classList.toggle('menu-open');
+    burger.setAttribute('aria-expanded',open);
+  });
+  document.querySelectorAll('#menu a').forEach(function(a){
+    a.addEventListener('click',function(){document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false')});
+  });
+
+  // open policy when its footer link is clicked
+  document.querySelectorAll('a[href="#terms"],a[href="#privacy"],a[href="#refund"]').forEach(function(a){
+    a.addEventListener('click',function(){var d=document.querySelector(a.getAttribute('href'));if(d)d.open=true});
+  });
+
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
