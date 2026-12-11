@@ -382,7 +382,7 @@ footer address{font-style:normal;font-size:.94rem;display:grid;gap:.6rem}
       <h2 class="reveal d1">A small studio obsessed with <em class="s">useful.</em></h2>
     </div>
     <div>
-      <p class="reveal d1"><strong>Infoapps Digital</strong> is a digital product studio based in São Paulo, Brazil, serving customers worldwide. We create infoapps, SaaS tools and digital resources that deliver practical knowledge in a format people actually use.</p>
+      <p class="reveal d1"><strong>Infoapps Digital</strong> is a digital product studio based in Brazil, serving customers worldwide. We create infoapps, SaaS tools and digital resources that deliver practical knowledge in a format people actually use.</p>
       <p class="reveal d2">Everything is 100% online: you buy, you receive instant access, and you use it on your phone, tablet or computer. Our goal is simple: help people learn faster and get real tasks done with less effort.</p>
       <div class="steps">
         <div class="step reveal d2"><b>01</b><div><h4>Choose your product</h4><p>Pick the app or tool that matches what you need to solve.</p></div></div>
@@ -467,7 +467,7 @@ footer address{font-style:normal;font-size:.94rem;display:grid;gap:.6rem}
       </details>
       <details>
         <summary>Is there a guarantee?</summary>
-        <p>Yes. All products include a 7-day guarantee. If you're not satisfied, request a refund within 7 days of purchase through our support channels and you'll receive your money back.</p>
+        <p>Yes. All products include a 7-day guarantee. If you're not satisfied, request a refund within 7 days of purchase through our support channels and you'll receive your money back. See our <a href="refund.html" style="color:var(--brand);text-decoration:underline">Refund Policy</a>.</p>
       </details>
       <details>
         <summary>Is my payment secure?</summary>
@@ -498,26 +498,7 @@ footer address{font-style:normal;font-size:.94rem;display:grid;gap:.6rem}
   </div>
 </section>
 
-<!-- LEGAL -->
-<section class="legal" id="legal">
-  <div class="wrap">
-    <h2 class="reveal">Policies</h2>
-    <div class="reveal d1">
-      <details id="terms">
-        <summary>Terms of Use</summary>
-        <p>By purchasing or using any Infoapps Digital product you agree to use it for personal or professional purposes only. Access is individual and non-transferable; sharing, reselling or redistributing content is not allowed. Content is provided for informational and educational purposes. We may update products to improve them at any time.</p>
-      </details>
-      <details id="privacy">
-        <summary>Privacy Policy</summary>
-        <p>We collect only the data needed to deliver your purchase and provide support (name, email and, when given, phone number). Payment data is handled exclusively by the payment processor. We do not sell or share your data with third parties for marketing. You can request access to or deletion of your data at any time through our support email. This site may use cookies and advertising pixels to measure campaign performance.</p>
-      </details>
-      <details id="refund">
-        <summary>Refund Policy</summary>
-        <p>You may request a full refund within 7 days of purchase, no questions asked, by contacting suportepelowhatsapp@outlook.com or our WhatsApp. Refunds are issued through the original payment method, following the payment processor's timelines.</p>
-      </details>
-    </div>
-  </div>
-</section>
+
 </main>
 
 <footer>
@@ -539,18 +520,16 @@ footer address{font-style:normal;font-size:.94rem;display:grid;gap:.6rem}
       <div>
         <h4>Legal</h4>
         <ul>
-          <li><a href="#terms">Terms of Use</a></li>
-          <li><a href="#privacy">Privacy Policy</a></li>
-          <li><a href="#refund">Refund Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="refund.html">Refund Policy</a></li>
+          <li><a href="mailto:suportepelowhatsapp@outlook.com">Support</a></li>
         </ul>
       </div>
       <div>
         <h4>Company</h4>
         <address>
-          <span><strong style="color:var(--paper)">Infoapps Digital</strong><br>Operated by Guilherme Digital</span>
-          <!-- TAX ID: quando tiver, descomente e preencha a linha abaixo (CPF mascarado ou CNPJ) -->
-          <!-- <span>Tax ID (CPF/CNPJ): 00.000.000/0001-00</span> -->
-          <span>Av. Paulista, 1636, Sala 1105<br>Bela Vista, São Paulo – SP, 01310-200<br>Brazil</span>
+          <span><strong style="color:var(--paper)">Infoapps Digital</strong><br>Payments processed securely by our payment partner</span>
           <a href="mailto:suportepelowhatsapp@outlook.com">suportepelowhatsapp@outlook.com</a>
           <a href="https://wa.me/5544997457526" target="_blank" rel="noopener">+55 (44) 99745-7526</a>
         </address>
@@ -558,7 +537,7 @@ footer address{font-style:normal;font-size:.94rem;display:grid;gap:.6rem}
     </div>
     <div class="foot-bottom">
       <span>© <span id="yr">2026</span> Infoapps Digital. All rights reserved.</span>
-      <span>Made in São Paulo · Serving customers worldwide</span>
+      <span>Made in Brazil · Serving customers worldwide</span>
     </div>
   </div>
 </footer>
@@ -578,10 +557,6 @@ footer address{font-style:normal;font-size:.94rem;display:grid;gap:.6rem}
     a.addEventListener('click',function(){document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false')});
   });
 
-  // open policy when its footer link is clicked
-  document.querySelectorAll('a[href="#terms"],a[href="#privacy"],a[href="#refund"]').forEach(function(a){
-    a.addEventListener('click',function(){var d=document.querySelector(a.getAttribute('href'));if(d)d.open=true});
-  });
 
   var els=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
